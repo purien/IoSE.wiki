@@ -66,5 +66,29 @@ All commands comprise a header: </br>
 * syntax: ?02
 * action: request to close session
 * response: no response
-### 
+### Get ID
+* syntax: ?0A
+* action: get smartcard ID, i.e. public key.
+* response: 130 hexadecimal digits (65 bytes) or ERROR
+### Get Cert
+* syntax: ?0B
+* action: get smartcard certificate = ECDSA(sha256(ID)= (R,S)
+* response: 128 hexadecimal digits (64 bytes)
+### Authenticate
+* syntax: ?0C[data]
+* action: authentication with smarcard private key, data=r(random), up to 64 hevadecimal digits (32 bytes)
+* response: signature (ASN.1 encoded)= ECDSA= (R,S)= sign(sha256(HS || r)), HS= Handshake Secret or ERROR
+### Set Cert
+* syntax: ?0E[data]
+* action: set the smartcard certificate, data= (R,S)= sign(sha256(ID)), 128 hexadecimal digits (32bytes)
+* response OK or ERROR
+### Set PSK
+* syntax: ?AA[data]
+* action: set the PSK value, data= old_psk || new_psk,  2x 128 hexadecimal digits (éX 32 bytes)
+* response: OK or ERROR
+### Echo2
+* syntax: ?FF[text]
+* action: echo text
+* response: text value or ERROR
+
 
