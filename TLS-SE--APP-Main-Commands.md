@@ -34,9 +34,37 @@ All commands comprise a header: </br>
 * syntax: **P**xy[data]
 * action: set public key at index xy, data 130 hexadecimal digits (65 bytes). 
 * response: OK or ERROR
-### Set BIP32 seed
+### Set BIP32 tree seed
 * syntax: **T**xy[data]
-* action: set BIP32 seed, up to 64 hexadecimal digits (32 bytes)
+* action: set BIP32 seed at index xy, up to 64 hexadecimal digits (32 bytes)
 * response: OK or Error
+### BIP32 tree seed
+* syntax: **v**xy
+* action: get BIP32 seed at index xy
+* response: 64 hexadecimal digits (32 bytes), or ERROR
+### Compute BIP32 key
+* syntax **b**xy[data]
+* action: compute BIP32 public/private key at index xy. data is a list of integers (nx 32bits) with most significant bit set (example: 80018002)
+* response: OK or ERROR
+### Write text
+* syntax: Zxy[text]
+* action: write up to 64 charcaters in the record xy (00...1F). Up to 32 records of 64 bytes
+* response: OK or ERROR
+### Read text
+* syntax: Ixy
+* action: read record xy (00...1F). Up to 32 records of 64 bytes
+* response: up to 64 characters (empty line if no content) or ERROR
+### Get software version
+* syntax ?00
+* action: Get software version
+* response: softawre version
+### Echo
+* syntax: ?01[text]
+* action: echo text
+* response: text content or ERROR
+### Quit
+* syntax: ?02
+* action: request to close session
+* response: no response
+### 
 
-* 
