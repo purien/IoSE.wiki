@@ -24,5 +24,19 @@ All commands comprise a header: </br>
 * response: 64 hexadecimal digits (32 bytes), or ERROR
 ### Sign data
 * syntax: **s**xy[data]
-* action: sign data, ECDSA=(R,S) two integer (32 bytes) values
+* action: sign data, ECDSA=(R,S) two integer values (2x 32 bytes) 
 * response: 64 hexadecimal digits (64 bytes), or ERROR
+### Set private key
+* syntax **R**xy[data]
+* action: set private key at index xy, data up to 64 hexadecimal digits (32 bytes). Depending on smartcard compute public key.
+* response: OK or ERROR
+### Set public key
+* syntax: **P**xy[data]
+* action: set public key at index xy, data 130 hexadecimal digits (65 bytes). 
+* response: OK or ERROR
+### Set BIP32 seed
+* syntax: **T**xy[data]
+* action: set BIP32 seed, up to 64 hexadecimal digits (32 bytes)
+* response: OK or Error
+
+* 
