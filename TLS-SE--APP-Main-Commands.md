@@ -27,7 +27,7 @@ All commands comprise a header: </br>
 * action: sign data, ECDSA=(R,S) two integer values (2x 32 bytes) 
 * response: 64 hexadecimal digits (64 bytes), or ERROR
 ### Set private key
-* syntax **R**xy[data]
+* syntax **X**xy[data]
 * action: set private key at index xy, data up to 64 hexadecimal digits (32 bytes). Depending on smartcard compute public key.
 * response: OK or ERROR
 ### Set public key
