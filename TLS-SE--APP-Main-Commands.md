@@ -47,11 +47,11 @@ All commands comprise a header: </br>
 * action: compute BIP32 public/private key at index xy. data is a list of integers (nx 32bits) with most significant bit set (example: 80018002)
 * response: OK or ERROR
 ### Write text
-* syntax: Zxy[text]
+* syntax: **Z**xy[text]
 * action: write up to 64 charcaters in the record xy (00...1F). Up to 32 records of 64 bytes
 * response: OK or ERROR
 ### Read text
-* syntax: Ixy
+* syntax: **I**xy
 * action: read record xy (00...1F). Up to 32 records of 64 bytes
 * response: up to 64 characters (empty line if no content) or ERROR
 ### Get software version
