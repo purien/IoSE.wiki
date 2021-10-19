@@ -44,7 +44,7 @@ All commands comprise a header: </br>
 * response: 64 hexadecimal digits (32 bytes), or ERROR
 ### Compute BIP32 key
 * syntax **b**xy[data]
-* action: compute BIP32 public/private key at index xy. data is a list of integers (nx 32bits) with most significant bit set (example: 80018002)
+* action: compute BIP32 public/private key at index xy. data is a list of integers (nx 32bits) with most significant bit set (example: 8000000180000002)
 * response: OK or ERROR
 ### Write text
 * syntax: **Z**xy[text]
@@ -57,7 +57,7 @@ All commands comprise a header: </br>
 ### Get software version
 * syntax ?00
 * action: Get software version
-* response: softawre version
+* response: software version
 ### Echo
 * syntax: ?01[text]
 * action: echo text
@@ -68,7 +68,7 @@ All commands comprise a header: </br>
 * response: no response
 ### Get ID
 * syntax: ?0A
-* action: get smartcard ID, i.e. public key.
+* action: get smartcard ID, i.e. public key
 * response: 130 hexadecimal digits (65 bytes) or ERROR
 ### Get Cert
 * syntax: ?0B
@@ -76,19 +76,18 @@ All commands comprise a header: </br>
 * response: 128 hexadecimal digits (64 bytes)
 ### Authenticate
 * syntax: ?0C[data]
-* action: authentication with smarcard private key, data=r(random), up to 64 hevadecimal digits (32 bytes)
+* action: authentication with smarcard private key, data=r(random), up to 64 hexadecimal digits (32 bytes)
 * response: signature (ASN.1 encoded)= ECDSA= (R,S)= sign(sha256(HS || r)), HS= Handshake Secret or ERROR
 ### Set Cert
 * syntax: ?0E[data]
-* action: set the smartcard certificate, data= (R,S)= sign(sha256(ID)), 128 hexadecimal digits (32bytes)
+* action: set the smartcard certificate, data= (R,S)= sign(sha256(ID)), 256 hexadecimal digits (2x 32 bytes)
 * response OK or ERROR
 ### Set PSK
 * syntax: ?AA[data]
-* action: set the PSK value, data= old_psk || new_psk,  2x 128 hexadecimal digits (éX 32 bytes)
+* action: set the PSK value, data= old_psk || new_psk,  2x 128 hexadecimal digits (2x 32 bytes)
 * response: OK or ERROR
 ### Echo2
 * syntax: ?FF[text]
-* action: echo text
+* action: echo haxdecimal encoded value
 * response: text value or ERROR
-
 
